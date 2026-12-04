@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="36dp"
+    android:height="36dp"
+    android:viewportWidth="36"
+    android:viewportHeight="36">
+
+    <!-- Exact 5.14 Kuker brand mark from kuker_splash.html, login.html, dashboard_layout.html, offline.html -->
+    <path
+        android:fillColor="#FF0F172A"
+        android:pathData="M8,5 A3,3 0 0,1 11,8 L11,28 A3,3 0 0,1 8,31 A3,3 0 0,1 5,28 L5,8 A3,3 0 0,1 8,5 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M27,8 L16,18"
+        android:strokeColor="#FF7C3AED"
+        android:strokeLineCap="round"
+        android:strokeWidth="6" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M22.2,23.2 L27,28"
+        android:strokeColor="#FF0F172A"
+        android:strokeLineCap="round"
+        android:strokeWidth="6" />
+</vector>

@@ -146,6 +146,16 @@ def _ensure_purchasing_access(user):
 # ─────────────────────────────────────────────────────────────────────────────
 
 
+@api_view(["GET"])
+@permission_classes([AllowAny])
+def mobile_cafes(request):
+    cafes = [
+        {"id": c.id, "code": c.code, "name": c.name}
+        for c in Cafe.objects.filter(is_active=True).order_by("name")
+    ]
+    return Response({"cafes": cafes})
+
+
 @api_view(["POST"])
 @permission_classes([AllowAny])
 def mobile_login(request):
@@ -1017,6 +1027,11 @@ def mobile_warehouse_draft_send(request, cafe_code: str):
         return Response({"detail": "دسترسی به بخش انبار ندارید."}, status=status.HTTP_403_FORBIDDEN)
 
     draft = PurchaseDraft.objects.filter(cafe=cafe, created_by=request.user).first()
+    if (request.data.get("action") or "").strip() == "discard_draft":
+        if draft is not None:
+            draft.delete()
+        return Response({"detail": "پیش‌نویس خرید حذف شد."})
+
     draft_items = list(
         draft.items.select_related("product", "product__unit", "product__category", "source_item")
     ) if draft else []
@@ -1275,6 +1290,7 @@ def mobile_purchasing_dashboard(request, cafe_code: str):
         "total_qty": Decimal("0"),
         "sections": defaultdict(Decimal),
         "assignment_ids": [],
+        "assignments": [],
         "descriptions": [],
     })
     for a in qs:
@@ -1288,6 +1304,13 @@ def mobile_purchasing_dashboard(request, cafe_code: str):
         dept = _item_section_name(origin_item.request.user)
         row["sections"][dept] += item.quantity or Decimal("0")
         row["assignment_ids"].append(a.id)
+        row["assignments"].append({
+            "assignment_id": a.id,
+            "quantity": _fmt2(item.quantity),
+            "department_name": dept,
+            "description": item.description or "",
+            "created_at_jalali": _jalali_date(item.request.created_at),
+        })
         if item.description:
             row["descriptions"].append(f"{dept}: {item.description}")
 
@@ -1302,6 +1325,7 @@ def mobile_purchasing_dashboard(request, cafe_code: str):
                 {"name": d, "qty": _fmt2(q)} for d, q in sorted(data["sections"].items())
             ],
             "assignment_ids": data["assignment_ids"],
+            "assignments": data["assignments"],
             "descriptions": data["descriptions"],
         })
     rows.sort(key=lambda r: (-len(r["sections"]), r["name"]))

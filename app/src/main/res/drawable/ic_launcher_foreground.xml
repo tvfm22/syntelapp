@@ -1,8 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item
-        android:width="66dp"
-        android:height="66dp"
-        android:drawable="@drawable/img_syntel_icon_clean"
-        android:gravity="center" />
-</layer-list>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Exact 5.14 Kuker PWA K monogram from /static/pwa/icons/icon.svg scaled into 66dp safe zone -->
+    <!-- Vertical rounded stem: rect(5, 5, 6, 26, rx=3) * 1.5 + (27, 27) -->
+    <path
+        android:fillColor="#FF0F172A"
+        android:pathData="M39,34.5 A4.5,4.5 0 0,1 43.5,39 L43.5,69 A4.5,4.5 0 0,1 39,73.5 A4.5,4.5 0 0,1 34.5,69 L34.5,39 A4.5,4.5 0 0,1 39,34.5 Z" />
+
+    <!-- Upper violet diagonal arm: M27,8 L16,18 * 1.5 + (27, 27) -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M67.5,39 L51,54"
+        android:strokeColor="#FF7C3AED"
+        android:strokeLineCap="round"
+        android:strokeWidth="9" />
+
+    <!-- Lower dark slate diagonal kick: M22.2,23.2 L27,28 * 1.5 + (27, 27) -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M60.3,61.8 L67.5,69"
+        android:strokeColor="#FF0F172A"
+        android:strokeLineCap="round"
+        android:strokeWidth="9" />
+</vector>

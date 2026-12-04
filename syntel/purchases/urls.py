@@ -35,6 +35,7 @@ auth_urlpatterns = [
     # Google Drive OAuth callback — must be an exact, stable redirect URI (no cafe prefix)
     path('backup/drive/callback/', views.drive_callback, name='drive_callback'),
     # Mobile Android App DRF Authentication API
+    path('api/mobile/auth/cafes/', api_mobile.mobile_cafes, name='mobile_api_cafes'),
     path('api/mobile/auth/login/', api_mobile.mobile_login, name='mobile_api_login'),
     path('api/mobile/auth/me/', api_mobile.mobile_me, name='mobile_api_me'),
     path('api/mobile/auth/logout/', api_mobile.mobile_logout, name='mobile_api_logout'),

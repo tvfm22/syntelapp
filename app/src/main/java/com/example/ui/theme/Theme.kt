@@ -1,10 +1,8 @@
 package com.example.ui.theme
 
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
-import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -18,49 +16,63 @@ import androidx.compose.ui.unit.dp
 @Immutable
 data class SyntelSemanticColors(
     val success: Color,
+    val successText: Color,
     val successContainer: Color,
+    val successBorder: Color,
     val warning: Color,
+    val warningText: Color,
     val warningContainer: Color,
+    val warningBorder: Color,
     val danger: Color,
+    val dangerText: Color,
     val dangerContainer: Color,
+    val dangerBorder: Color,
     val info: Color,
+    val infoText: Color,
     val infoContainer: Color,
+    val infoBorder: Color,
     val cardBorder: Color,
+    val borderSoft: Color,
+    val subtleBg: Color,
+    val textMuted: Color,
+    val loginBg: Color,
+    val loginIndigo: Color,
+    val logoNavy: Color,
     val gradientStart: Color,
     val gradientEnd: Color,
 )
 
-private val LightSemanticColors = SyntelSemanticColors(
+private val KukerSemanticColors = SyntelSemanticColors(
     success = StatusSuccess,
+    successText = StatusSuccessText,
     successContainer = StatusSuccessContainerLight,
+    successBorder = StatusSuccessBorderLight,
     warning = StatusWarning,
+    warningText = StatusWarningText,
     warningContainer = StatusWarningContainerLight,
+    warningBorder = StatusWarningBorderLight,
     danger = StatusDanger,
+    dangerText = StatusDangerText,
     dangerContainer = StatusDangerContainerLight,
+    dangerBorder = StatusDangerBorderLight,
     info = StatusInfo,
+    infoText = StatusInfoText,
     infoContainer = StatusInfoContainerLight,
+    infoBorder = StatusInfoBorderLight,
     cardBorder = SyntelBorderLight,
+    borderSoft = SyntelBorderSoftLight,
+    subtleBg = SyntelSubtleLight,
+    textMuted = SyntelTextMutedLight,
+    loginBg = KukerLoginBg,
+    loginIndigo = KukerLoginIndigo,
+    logoNavy = KukerLogoNavy,
     gradientStart = SyntelPurple,
     gradientEnd = SyntelPurpleDark,
 )
 
-private val DarkSemanticColors = SyntelSemanticColors(
-    success = Color(0xFF34D399),
-    successContainer = StatusSuccessContainerDark,
-    warning = Color(0xFFFBBF24),
-    warningContainer = StatusWarningContainerDark,
-    danger = Color(0xFFF87171),
-    dangerContainer = StatusDangerContainerDark,
-    info = Color(0xFF60A5FA),
-    infoContainer = StatusInfoContainerDark,
-    cardBorder = SyntelBorderDark,
-    gradientStart = SyntelPurpleDark,
-    gradientEnd = SyntelPurpleDeep,
-)
+val LocalSyntelColors = staticCompositionLocalOf { KukerSemanticColors }
 
-val LocalSyntelColors = staticCompositionLocalOf { LightSemanticColors }
-
-private val LightColorScheme = lightColorScheme(
+private val KukerLightColorScheme = lightColorScheme(
     primary = SyntelPurple,
     onPrimary = Color.White,
     primaryContainer = SyntelPurpleContainer,
@@ -82,56 +94,27 @@ private val LightColorScheme = lightColorScheme(
     error = StatusDanger,
     onError = Color.White,
     errorContainer = StatusDangerContainerLight,
-    onErrorContainer = Color(0xFF991B1B),
-)
-
-private val DarkColorScheme = darkColorScheme(
-    primary = SyntelPurpleLight,
-    onPrimary = Color(0xFF1E1038),
-    primaryContainer = Color(0xFF4C1D95),
-    onPrimaryContainer = SyntelPurpleContainer,
-    secondary = Color(0xFFF472B6),
-    onSecondary = Color(0xFF4A0424),
-    secondaryContainer = Color(0xFF831843),
-    onSecondaryContainer = SyntelPinkContainer,
-    tertiary = Color(0xFF2DD4BF),
-    onTertiary = Color(0xFF042F2E),
-    background = SyntelBgPageDark,
-    onBackground = SyntelTextPrimaryDark,
-    surface = SyntelSurfaceDark,
-    onSurface = SyntelTextPrimaryDark,
-    surfaceVariant = SyntelSurfaceVariantDark,
-    onSurfaceVariant = SyntelTextSecondaryDark,
-    outline = Color(0xFF475569),
-    outlineVariant = SyntelBorderDark,
-    error = Color(0xFFF87171),
-    onError = Color(0xFF450A0A),
-    errorContainer = StatusDangerContainerDark,
-    onErrorContainer = StatusDangerContainerLight,
+    onErrorContainer = StatusDangerText,
 )
 
 private val SyntelShapes = Shapes(
     extraSmall = RoundedCornerShape(6.dp),
-    small = RoundedCornerShape(10.dp),
-    medium = RoundedCornerShape(14.dp),
-    large = RoundedCornerShape(18.dp),
-    extraLarge = RoundedCornerShape(24.dp),
+    small = RoundedCornerShape(8.dp),
+    medium = RoundedCornerShape(12.dp),
+    large = RoundedCornerShape(16.dp),
+    extraLarge = RoundedCornerShape(20.dp),
 )
 
 @Composable
 fun SyntelTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit,
 ) {
-    val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
-    val semantic = if (darkTheme) DarkSemanticColors else LightSemanticColors
-
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Rtl,
-        LocalSyntelColors provides semantic,
+        LocalSyntelColors provides KukerSemanticColors,
     ) {
         MaterialTheme(
-            colorScheme = colorScheme,
+            colorScheme = KukerLightColorScheme,
             typography = Typography,
             shapes = SyntelShapes,
             content = content,
